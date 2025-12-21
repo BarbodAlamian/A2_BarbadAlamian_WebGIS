@@ -22,7 +22,6 @@ It is an interactive WebGIS system featuring a **Base Map, multi-city search, co
 - Quick search using the **Enter key**  
 - Clean and modern UI design  
 
-## 📁 File Structure
 📁 WebGIS_Assignment2/
 ├── 📄 index.html # Main WebGIS page
 ├── 📄 style.css # Styles and design

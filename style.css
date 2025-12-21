@@ -15,3 +15,15 @@ h2 {
     height: 500px;
     border-top: 2px solid #333;
 }
+
+#cityInput {
+    width: 200px;
+    padding: 5px;
+    margin-top: 10px;
+}
+
+#searchBtn {
+    padding: 5px 10px;
+    margin-left: 5px;
+    cursor: pointer;
+}

@@ -1,6 +1,6 @@
 // ===============================
-// WebGIS Assignment 2 – Part 2
-// Multiple markers with Popup
+// WebGIS Assignment 2 – Final Part
+// Multi-marker with professional popups
 // Student: Barbad Alamian
 // ===============================
 
@@ -25,6 +25,10 @@ const cityInput = document.getElementById('cityInput');
 const searchBtn = document.getElementById('searchBtn');
 const clearBtn = document.getElementById('clearBtn');
 
+// Marker colors
+const colors = ['red', 'green', 'blue', 'orange', 'purple'];
+let markerCount = 0;
+
 // Function to search city
 async function searchCity() {
     const city = cityInput.value.trim();
@@ -35,17 +39,28 @@ async function searchCity() {
     try {
         const response = await fetch(url);
         const data = await response.json();
-
         if (data.length === 0) { alert("شهر پیدا نشد!"); return; }
 
         const firstResult = data[0];
         const lon = parseFloat(firstResult.lon);
         const lat = parseFloat(firstResult.lat);
 
-        // Add new marker
+        // Add new marker with color
+        const color = colors[markerCount % colors.length];
         const marker = new ol.Feature({ geometry: new ol.geom.Point(ol.proj.fromLonLat([lon, lat])) });
-        marker.set('info', `<b>${firstResult.display_name}</b><br>Lat: ${lat.toFixed(4)}, Lon: ${lon.toFixed(4)}`);
+        marker.set('info', `<b style="color:${color}">${firstResult.display_name}</b><br>Lat: ${lat.toFixed(4)}, Lon: ${lon.toFixed(4)}`);
         vectorSource.addFeature(marker);
+
+        // Style marker
+        marker.setStyle(new ol.style.Style({
+            image: new ol.style.Circle({
+                radius: 8,
+                fill: new ol.style.Fill({ color: color }),
+                stroke: new ol.style.Stroke({ color: '#000', width: 1 })
+            })
+        }));
+
+        markerCount++;
 
         // Move map to marker
         map.getView().animate({ center: ol.proj.fromLonLat([lon, lat]), zoom: 12 });
@@ -71,7 +86,13 @@ map.on('click', function(evt) {
 clearBtn.addEventListener('click', () => {
     vectorSource.clear();
     popup.setPosition(undefined);
+    markerCount = 0;
 });
 
 // Event listener for search button
 searchBtn.addEventListener('click', searchCity);
+
+// Event listener for Enter key
+cityInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') searchCity();
+});
